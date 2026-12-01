@@ -8,7 +8,7 @@ export const ABOUT_INFO: AboutInfoItem[] = [
   {
     id: "experiencia",
     label: "Experiência",
-    value: "Quase 4 anos",
+    value: "4 anos",
   },
   {
     id: "especialidade",

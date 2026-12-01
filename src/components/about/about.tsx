@@ -29,7 +29,7 @@ export function About() {
           </Title>
           
           <p className="mt-5 text-base leading-relaxed text-gray">
-            Sou desenvolvedora Front-end cam quase 4 anos de experiência o
+            Sou desenvolvedora Front-end cam 4 anos de experiência o
             desenvolvimento de aplicações web, atuando principalmente com React,
             Next.js e TypeScript.
           </p>

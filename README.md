@@ -19,7 +19,7 @@
 
 ## Sobre o projeto
 
-O **Portfolio Nathálya Dev** é o site institucional e vitrine profissional de **Nathálya Souza**, desenvolvedora front-end com quase 4 anos de experiência em React, Next.js e TypeScript.
+O **Portfolio Nathálya Dev** é o site institucional e vitrine profissional de **Nathálya Souza**, desenvolvedora front-end com 4 anos de experiência em React, Next.js e TypeScript.
 
 O objetivo é apresentar serviços, projetos e trajetória de forma clara e acessível, priorizando organização, responsividade e qualidade da experiência do usuário — do primeiro contato à solicitação de orçamento.
 
