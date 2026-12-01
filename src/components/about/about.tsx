@@ -27,16 +27,22 @@ export function About() {
           <Title id="sobre-heading" className="mt-4">
             Transformo ideias em experiências digitais.
           </Title>
-          
+
           <p className="mt-5 text-base leading-relaxed text-gray">
-            Sou desenvolvedora Front-end cam 4 anos de experiência o
+            Sou desenvolvedora Front-end com 4 anos de experiência o
             desenvolvimento de aplicações web, atuando principalmente com React,
             Next.js e TypeScript.
           </p>
           <p className="mt-4 text-base leading-relaxed text-gray">
-            Tenho experiência em e-commerce, sistemas administrativos e produtos
-            digitais, com foco em interfaces responsivas. UUUX, integração com
-            APIs, performance e Core Web Vital.
+            Tenho experiência no desenvolvimento de e-commerces, sistemas
+            administrativos e produtos digitais, com foco na construção de
+            interfaces responsivas, experiência do usuário (UX), integração com
+            APIs e otimização de performance, incluindo Core Web Vitals.
+          </p>
+          <p className="mt-4 text-base leading-relaxed text-gray">
+            Busco desenvolver soluções que unam qualidade técnica, usabilidade e
+            desempenho, sempre considerando as necessidades do negócio e a
+            experiência de quem utiliza o produto.
           </p>
         </div>
 
