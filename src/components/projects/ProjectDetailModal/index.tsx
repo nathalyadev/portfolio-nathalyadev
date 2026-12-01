@@ -13,11 +13,11 @@ import {
   HiOutlineWrenchScrewdriver,
   HiXMark,
 } from "react-icons/hi2";
-import type { Project } from "@/data/projects";
+import { hasProjectDesignSystem, type Project } from "@/data/projects";
 import { SOCIAL_LINKS } from "@/components/footer/SocialLinks";
 import { cn } from "@/lib/utils";
 
-const SECTIONS = [
+const ALL_MODAL_SECTIONS = [
   { id: "visao-geral", label: "Visão geral" },
   { id: "casos-ux", label: "Casos de UX" },
   { id: "design-system", label: "Design System" },
@@ -25,7 +25,15 @@ const SECTIONS = [
   { id: "resultados", label: "Resultados" },
 ] as const;
 
-type SectionId = (typeof SECTIONS)[number]["id"];
+type SectionId = (typeof ALL_MODAL_SECTIONS)[number]["id"];
+
+function modalSectionsForProject(project: Project) {
+  return ALL_MODAL_SECTIONS.filter(
+    (section) =>
+      section.id !== "design-system" ||
+      hasProjectDesignSystem(project.designSystem),
+  );
+}
 
 const META_ICONS = {
   client: HiOutlineUser,
@@ -91,9 +99,12 @@ export function ProjectDetailModal({
     const container = contentRef.current;
     if (!container) return;
 
-    const nodes = SECTIONS.map((section) =>
-      container.querySelector<HTMLElement>(`#modal-${section.id}`),
-    ).filter(Boolean) as HTMLElement[];
+    const sections = modalSectionsForProject(cachedProject);
+    const nodes = sections
+      .map((section) =>
+        container.querySelector<HTMLElement>(`#modal-${section.id}`),
+      )
+      .filter(Boolean) as HTMLElement[];
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -120,6 +131,9 @@ export function ProjectDetailModal({
   if (typeof document === "undefined" || !cachedProject || !open) {
     return null;
   }
+
+  const sections = modalSectionsForProject(cachedProject);
+  const showDesignSystem = hasProjectDesignSystem(cachedProject.designSystem);
 
   const liveUrl = cachedProject.href;
   const pageUrl =
@@ -203,7 +217,7 @@ export function ProjectDetailModal({
               aria-label="Seções do projeto"
               className="flex flex-row gap-1 overflow-x-auto overscroll-x-contain pb-0.5 scrollbar-none md:flex-col md:gap-1 md:overflow-visible md:pb-0"
             >
-              {SECTIONS.map((section, index) => {
+              {sections.map((section, index) => {
                 const isActive = activeSection === section.id;
 
                 return (
@@ -412,59 +426,61 @@ export function ProjectDetailModal({
                 </ol>
               </section>
 
-              <section
-                id="modal-design-system"
-                aria-labelledby="modal-design-system-heading"
-                className="mt-12 scroll-mt-6"
-              >
-                <h3
-                  id="modal-design-system-heading"
-                  className="font-dm-serif-display text-xl text-black sm:text-2xl"
+              {showDesignSystem && cachedProject.designSystem ? (
+                <section
+                  id="modal-design-system"
+                  aria-labelledby="modal-design-system-heading"
+                  className="mt-12 scroll-mt-6"
                 >
-                  Design System
-                </h3>
+                  <h3
+                    id="modal-design-system-heading"
+                    className="font-dm-serif-display text-xl text-black sm:text-2xl"
+                  >
+                    Design System
+                  </h3>
 
-                <div className="mt-6 grid gap-8 sm:grid-cols-2">
-                  <div>
-                    <p className="text-xs font-semibold tracking-[0.14em] text-gray uppercase">
-                      Cores
-                    </p>
-                    <ul className="mt-4 flex flex-wrap gap-4">
-                      {cachedProject.designSystem.colors.map((color) => (
-                        <li
-                          key={color.hex}
-                          className="flex flex-col items-center gap-2"
-                        >
-                          <span
-                            className="size-12 rounded-full border border-beige shadow-sm"
-                            style={{ backgroundColor: color.hex }}
-                            aria-hidden
-                          />
-                          <span className="text-xs text-gray">
-                            {color.name}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <div className="mt-6 grid gap-8 sm:grid-cols-2">
+                    <div>
+                      <p className="text-xs font-semibold tracking-[0.14em] text-gray uppercase">
+                        Cores
+                      </p>
+                      <ul className="mt-4 flex flex-wrap gap-4">
+                        {cachedProject.designSystem.colors.map((color) => (
+                          <li
+                            key={color.hex}
+                            className="flex flex-col items-center gap-2"
+                          >
+                            <span
+                              className="size-12 rounded-full border border-beige shadow-sm"
+                              style={{ backgroundColor: color.hex }}
+                              aria-hidden
+                            />
+                            <span className="text-xs text-gray">
+                              {color.name}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
 
-                  <div>
-                    <p className="text-xs font-semibold tracking-[0.14em] text-gray uppercase">
-                      Tipografia
-                    </p>
-                    <ul className="mt-4 space-y-3">
-                      {cachedProject.designSystem.typography.map((item) => (
-                        <li key={item.role}>
-                          <p className="text-sm font-medium text-black">
-                            {item.font}
-                          </p>
-                          <p className="text-xs text-gray">{item.role}</p>
-                        </li>
-                      ))}
-                    </ul>
+                    <div>
+                      <p className="text-xs font-semibold tracking-[0.14em] text-gray uppercase">
+                        Tipografia
+                      </p>
+                      <ul className="mt-4 space-y-3">
+                        {cachedProject.designSystem.typography.map((item) => (
+                          <li key={item.role}>
+                            <p className="text-sm font-medium text-black">
+                              {item.font}
+                            </p>
+                            <p className="text-xs text-gray">{item.role}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
-                </div>
-              </section>
+                </section>
+              ) : null}
 
               <section
                 id="modal-desenvolvimento"

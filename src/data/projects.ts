@@ -37,10 +37,20 @@ export type Project = {
   date: string;
   meta: ProjectMeta;
   uxCases: string[];
-  designSystem: DesignSystem;
+  /** Omitir quando o case não documenta design system (ex.: uso de shadcn/ui) */
+  designSystem?: DesignSystem;
   development: string[];
   results: string[];
 };
+
+export function hasProjectDesignSystem(
+  designSystem: DesignSystem | undefined,
+): boolean {
+  if (!designSystem) return false;
+  return (
+    designSystem.colors.length > 0 || designSystem.typography.length > 0
+  );
+}
 
 export const PROJECTS: Project[] = [
   {
@@ -242,6 +252,68 @@ export const PROJECTS: Project[] = [
       "Interface consistente com design system petrol/cream e componentes reutilizáveis",
       "Backend desacoplado da UI, pronto para evoluir storage e filas sem retrabalho no front",
       "Documentação e READMEs por camada facilitando onboarding e portfólio técnico",
+    ],
+  },
+  {
+    id: "procon-pa",
+    category: "Sistemas Administrativos",
+    disciplines: "FRONT-END • DESENVOLVIMENTO WEB",
+    title: "PROCON-PA",
+    tagline:
+      "Tecnologia a serviço do cidadão — informação, atendimento e defesa do consumidor.",
+    description:
+      "Aplicação web institucional desenvolvida em colaboração com outros desenvolvedores, com o objetivo de facilitar o acesso da população a informações, serviços e canais de atendimento do PROCON-PA.",
+    about: [
+      "O projeto consiste em uma aplicação web institucional que disponibiliza informações públicas, serviços e canais de atendimento à população, além de um ambiente administrativo interno para gerenciamento de conteúdos e informações institucionais.",
+      "O desenvolvimento foi realizado de forma colaborativa, com participação de diferentes desenvolvedores. Minha atuação concentrou-se no Front-end: construção e evolução das interfaces públicas e das telas administrativas internas.",
+    ],
+    tags: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Git",
+    ],
+    image: "/images/projects/procon-pa/procon-pa.png",
+    gallery: ["/images/projects/procon-pa/procon-pa.png"],
+    date: "2024-11-15",
+    meta: {
+      client: "PROCON-PA",
+      duration: "Projeto institucional",
+      team: "Equipe de desenvolvimento (trabalho colaborativo)",
+      platform: "Web",
+      technologies: [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Git",
+      ],
+    },
+    uxCases: [
+      "Portal institucional com acesso a informações e serviços ao cidadão",
+      "Apresentação de canais de atendimento e orientações ao consumidor",
+      "Painel administrativo interno para gestão de conteúdos",
+      "Interfaces de cadastro, edição e listagem de informações",
+      "Organização hierárquica e legível de dados institucionais",
+      "Layout responsivo para uso em desktop e dispositivos móveis",
+    ],
+    development: [
+      "Desenvolvimento colaborativo das interfaces Front-end em React e Next.js",
+      "Construção das telas administrativas internas em conjunto com a equipe",
+      "Desenvolvimento de interfaces de cadastro, edição e listagem",
+      "Componentes de interface com shadcn/ui, TypeScript e Tailwind CSS",
+      "Tipagem e organização de componentes com TypeScript",
+      "Estilização e layout responsivo com Tailwind CSS",
+      "Versionamento e integração contínua do código com Git",
+    ],
+    results: [
+      "Canal digital unificado para informações e serviços do PROCON",
+      "Ambiente administrativo para manutenção de conteúdos sem dependência técnica externa",
+      "Interfaces de CRUD consistentes e reutilizáveis no painel interno",
+      "Experiência de navegação pensada para o cidadão e para a equipe operacional",
     ],
   },
 ];

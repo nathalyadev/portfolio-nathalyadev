@@ -1,12 +1,13 @@
 import {
   PROJECT_CATEGORIES,
+  type DesignSystem,
   type Project,
   type ProjectCategory,
 } from "@/data/projects";
 
 const DEFAULT_IMAGE = "/images/projects/thumbnail.svg";
 
-const DEFAULT_DESIGN_SYSTEM: Project["designSystem"] = {
+const DEFAULT_DESIGN_SYSTEM: DesignSystem = {
   colors: [
     { name: "Off-white", hex: "#F7F3ED" },
     { name: "Petrol", hex: "#28545A" },
@@ -98,7 +99,7 @@ function parseGallery(raw: string | undefined, mainImage: string) {
 
 function parseDesignSystemColors(
   raw?: string,
-): Project["designSystem"]["colors"] | undefined {
+): DesignSystem["colors"] | undefined {
   const lines = parseLines(raw);
   if (!lines) return undefined;
 
@@ -120,14 +121,14 @@ function parseDesignSystemColors(
       }
       return null;
     })
-    .filter(Boolean) as Project["designSystem"]["colors"];
+    .filter(Boolean) as DesignSystem["colors"];
 
   return colors.length > 0 ? colors : undefined;
 }
 
 function parseDesignSystemTypography(
   raw?: string,
-): Project["designSystem"]["typography"] | undefined {
+): DesignSystem["typography"] | undefined {
   const lines = parseLines(raw);
   if (!lines) return undefined;
 
@@ -142,7 +143,7 @@ function parseDesignSystemTypography(
       }
       return null;
     })
-    .filter(Boolean) as Project["designSystem"]["typography"];
+    .filter(Boolean) as DesignSystem["typography"];
 
   return typography.length > 0 ? typography : undefined;
 }
@@ -183,26 +184,33 @@ function applyModalDraftFields(
   image: string,
   fallback: Pick<
     Project,
-    "about" | "gallery" | "uxCases" | "designSystem" | "development" | "results"
-  >,
+    "about" | "gallery" | "uxCases" | "development" | "results"
+  > & { designSystem?: DesignSystem },
 ) {
   const about = parseLines(draft.about) ?? fallback.about;
   const gallery = parseGallery(draft.gallery, image) ?? fallback.gallery;
   const uxCases = parseLines(draft.uxCases) ?? fallback.uxCases;
   const colors =
     parseDesignSystemColors(draft.designSystemColors) ??
-    fallback.designSystem.colors;
+    fallback.designSystem?.colors ??
+    [];
   const typography =
     parseDesignSystemTypography(draft.designSystemTypography) ??
-    fallback.designSystem.typography;
+    fallback.designSystem?.typography ??
+    [];
   const development = parseLines(draft.development) ?? fallback.development;
   const results = parseLines(draft.results) ?? fallback.results;
+
+  const designSystem =
+    colors.length > 0 || typography.length > 0
+      ? { colors, typography }
+      : undefined;
 
   return {
     about,
     gallery,
     uxCases,
-    designSystem: { colors, typography },
+    designSystem,
     development,
     results,
   };
@@ -284,10 +292,10 @@ export function projectToQuickDraft(project: Project): ProjectQuickDraft {
     about: project.about.join("\n"),
     gallery: project.gallery.join("\n"),
     uxCases: project.uxCases.join("\n"),
-    designSystemColors: project.designSystem.colors
+    designSystemColors: project.designSystem?.colors
       .map((color) => `${color.name} ${color.hex}`)
       .join("\n"),
-    designSystemTypography: project.designSystem.typography
+    designSystemTypography: project.designSystem?.typography
       .map((item) => `${item.role} | ${item.font}`)
       .join("\n"),
     development: project.development.join("\n"),
