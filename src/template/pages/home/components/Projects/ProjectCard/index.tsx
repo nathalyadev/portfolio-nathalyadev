@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 

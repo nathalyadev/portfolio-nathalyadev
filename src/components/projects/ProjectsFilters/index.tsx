@@ -1,16 +1,18 @@
 "use client";
 
-import {
-  PROJECT_CATEGORIES,
-  type ProjectCategory,
-} from "@/data/projects";
-import { cn } from "@/lib/utils";
+import { useCallback, useEffect, useRef, useState } from "react";
+
 import {
   HiChevronLeft,
   HiChevronRight,
   HiOutlineArrowsUpDown,
 } from "react-icons/hi2";
-import { useCallback, useEffect, useRef, useState } from "react";
+
+import {
+  PROJECT_CATEGORIES,
+  type ProjectCategory,
+} from "@/data/projects";
+import { cn } from "@/lib/utils";
 
 export type CategoryFilter = ProjectCategory | "Todos";
 

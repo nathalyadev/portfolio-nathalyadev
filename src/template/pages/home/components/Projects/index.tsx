@@ -1,9 +1,11 @@
-import { Button } from "@/components/layout/Button";
-import { Container } from "@/components/Container";
 import { cn } from "cn";
+
+import { Container } from "@/components/Container";
+import { Button } from "@/components/layout/Button";
 import { SectionLabel } from "@/components/layout/SectionLabel";
-import { ProjectCard } from "./ProjectCard";
 import { getAllProjects } from "@/lib/projects-local-store";
+
+import { ProjectCard } from "./ProjectCard";
 
 export async function ProjectsComponent() {
   const projects = await getAllProjects();

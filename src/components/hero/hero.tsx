@@ -1,7 +1,11 @@
-import { Container } from "@/components/Container";
-import { cn } from "cn";
-import { Button } from "../layout/Button";
 import Image from "next/image";
+
+import { cn } from "cn";
+
+import { Container } from "@/components/Container";
+
+import { Button } from "../layout/Button";
+
 
 export function Hero() {
   return (

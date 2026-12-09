@@ -1,11 +1,13 @@
+import Image from "next/image";
+
 import { Suspense } from "react";
+
 import { Container } from "@/components/Container";
+import { ProjectsJsonLd } from "@/components/JsonLd/Projects";
 import { SectionLabel } from "@/components/layout/SectionLabel";
 import { ProjectsPageClient } from "@/components/projects/ProjectsPageClient";
 import { PROJECTS } from "@/data/projects";
 import { getAllProjects } from "@/lib/projects-local-store";
-import { ProjectsJsonLd } from "@/components/JsonLd/Projects";
-import Image from "next/image";
 
 function ProjectsGridFallback() {
   return (

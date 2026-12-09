@@ -1,4 +1,5 @@
 import { HiChevronDown } from "react-icons/hi2";
+
 import type { FaqItem as FaqItemType } from "@/data/faq";
 
 export function FaqList({ items }: { items: FaqItemType[] }) {

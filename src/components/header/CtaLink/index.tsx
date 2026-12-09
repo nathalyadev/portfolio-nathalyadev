@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { cn } from "@/lib/utils";
-import { HiArrowLongRight } from "react-icons/hi2";
 import { usePathname } from "next/navigation";
+
+import { HiArrowLongRight } from "react-icons/hi2";
+
+import { cn } from "@/lib/utils";
 import { navigateInPage } from "@/utils/smoothScroll";
 
 export function CtaLink({

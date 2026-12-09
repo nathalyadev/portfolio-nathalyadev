@@ -1,5 +1,6 @@
 import { Container } from "@/components/Container";
 import { STATS } from "@/data/stats";
+
 import { StatItem } from "./StatItem";
 
 export function Stats() {

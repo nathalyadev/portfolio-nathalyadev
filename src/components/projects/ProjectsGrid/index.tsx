@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+
 import { PROJECTS, type Project } from "@/data/projects";
+import { cn } from "@/lib/utils";
+
 import { ProjectCard } from "../ProjectCard";
 import { ProjectDetailModal } from "../ProjectDetailModal";
-import { cn } from "@/lib/utils";
 
 export function ProjectsGrid({
   projects = PROJECTS,

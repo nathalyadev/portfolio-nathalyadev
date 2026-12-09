@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
 
 import { SITE_NAME, SITE_OG_IMAGE } from "@/lib/site";
 import { ProjectsPage } from "@/template/pages/projects";
+
+import type { Metadata } from "next";
 
 const pageTitle = "Projetos";
 const pageDescription =

@@ -1,8 +1,11 @@
-import { Button } from "@/components/layout/Button";
-import { Container } from "@/components/Container";
-import { FAQ_ITEMS } from "@/data/faq";
-import { FaqList } from "./FaqList";
 import { cn } from "cn";
+
+import { Container } from "@/components/Container";
+import { Button } from "@/components/layout/Button";
+import { FAQ_ITEMS } from "@/data/faq";
+
+import { FaqList } from "./FaqList";
+
 
 export function Faq() {
   return (

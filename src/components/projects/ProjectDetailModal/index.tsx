@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
+
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { FaGithub, FaLinkedinIn, FaLink } from "react-icons/fa6";
+
 import {
   HiArrowUpRight,
   HiOutlineCalendarDays,
@@ -13,8 +14,9 @@ import {
   HiOutlineWrenchScrewdriver,
   HiXMark,
 } from "react-icons/hi2";
-import { hasProjectDesignSystem, type Project } from "@/data/projects";
+
 import { SOCIAL_LINKS } from "@/components/footer/SocialLinks";
+import { hasProjectDesignSystem, type Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
 const ALL_MODAL_SECTIONS = [

@@ -1,10 +1,14 @@
-import { Container } from "@/components/Container";
-import { ABOUT_INFO } from "@/data/about";
-import { AboutInfo } from "./AboutInfo";
 import Image from "next/image";
+
+import { Container } from "@/components/Container";
+import { Button } from "@/components/layout/Button";
+import { ABOUT_INFO } from "@/data/about";
+
 import { SectionLabel } from "../layout/SectionLabel";
 import { Title } from "../layout/Title";
-import { Button } from "@/components/layout/Button";
+
+import { AboutInfo } from "./AboutInfo";
+
 
 export function About() {
   return (
@@ -47,7 +51,14 @@ export function About() {
             experiência de quem utiliza o produto.
           </p>
 
-          <Button  variant={"outline"}>Saiba mais sobre mim</Button>
+          <Button
+            href="/sobre"
+            variant="outline"
+            showArrow
+            className="mt-8"
+          >
+            Saiba mais sobre mim
+          </Button>
         </div>
 
         <AboutInfo

@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { isLocalDevRouteAllowed } from "@/lib/local-dev";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Cadastro local de projetos",

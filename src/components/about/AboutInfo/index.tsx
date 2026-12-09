@@ -4,6 +4,7 @@ import {
   HiMapPin,
   HiSparkles,
 } from "react-icons/hi2";
+
 import type { AboutInfoItem } from "@/data/about";
 import { cn } from "@/lib/utils";
 

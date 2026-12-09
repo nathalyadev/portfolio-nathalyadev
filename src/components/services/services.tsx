@@ -1,8 +1,11 @@
+import { cn } from "cn";
+
 import { Container } from "@/components/Container";
 import { SERVICES } from "@/data/services";
-import { ServiceCard } from "./ServiceCard";
-import { cn } from "cn";
+
 import { Title } from "../layout/Title";
+
+import { ServiceCard } from "./ServiceCard";
 
 export function Services() {
   return (

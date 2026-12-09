@@ -1,13 +1,16 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+
+import { useCallback, useMemo, useState } from "react";
+
 import {
   filterProjects,
   PROJECT_CATEGORIES,
   type Project,
   type ProjectCategory,
 } from "@/data/projects";
+
 import {
   ProjectsFilters,
   type CategoryFilter,

@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
 
 import { SiteJsonLd } from "@/components/JsonLd/Site";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 import { HomePage } from "@/template/pages/home";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: {

@@ -1,5 +1,7 @@
 import Link from "next/link";
+
 import { HiArrowLongRight } from "react-icons/hi2";
+
 import { cn } from "@/lib/utils";
 
 type ButtonVariant = "primary" | "outline" | "ghost";

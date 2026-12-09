@@ -1,31 +1,32 @@
 import {
-  FaBehance,
-  FaGithub,
-  FaInstagram,
-  FaLinkedinIn,
-} from "react-icons/fa6";
+  BsBehance,
+  BsGithub,
+  BsInstagram,
+  BsLinkedin,
+} from "react-icons/bs";
+
 import { cn } from "@/lib/utils";
 
 export const SOCIAL_LINKS = [
   {
     label: "Instagram",
     href: "https://www.instagram.com/nathalyadev",
-    icon: FaInstagram,
+    icon: BsInstagram,
   },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/nathalya-souza-dev",
-    icon: FaLinkedinIn,
+    icon: BsLinkedin,
   },
   {
     label: "GitHub",
     href: "https://github.com/nathalyadev",
-    icon: FaGithub,
+    icon: BsGithub,
   },
   {
     label: "Behance",
     href: "https://www.behance.net/nathalyadev",
-    icon: FaBehance,
+    icon: BsBehance,
   },
 ] as const;
 

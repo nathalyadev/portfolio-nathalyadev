@@ -1,10 +1,12 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
-import { HiArrowLongRight, HiBars3, HiXMark } from "react-icons/hi2";
-import { CtaLink } from "./CtaLink";
 
+import { useEffect, useId, useRef, useState } from "react";
+
+import { HiArrowLongRight, HiBars3, HiXMark } from "react-icons/hi2";
+
+import { CtaLink } from "./CtaLink";
 import { LogoLink } from "./LogoLink";
 import { NavLinks } from "./NavLinks";
 

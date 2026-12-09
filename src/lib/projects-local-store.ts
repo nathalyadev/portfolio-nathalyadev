@@ -48,7 +48,7 @@ export async function getAllProjects(): Promise<Project[]> {
 }
 
 export async function saveLocalProject(project: Project, previousId?: string) {
-  let local = await readLocalProjectsFile();
+  const local = await readLocalProjectsFile();
   const fromId = previousId?.trim() || project.id;
   const withoutPrevious = local.filter((item) => item.id !== fromId);
   const index = withoutPrevious.findIndex((item) => item.id === project.id);

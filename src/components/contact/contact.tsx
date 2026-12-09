@@ -1,10 +1,13 @@
 import NextImage from "next/image";
 
-import { Button } from "@/components/layout/Button";
-import { Container } from "@/components/Container";
-import { Title } from "../layout/Title";
-import { SectionLabel } from "../layout/SectionLabel";
 import { cn } from "cn";
+
+import { Container } from "@/components/Container";
+import { Button } from "@/components/layout/Button";
+
+import { SectionLabel } from "../layout/SectionLabel";
+import { Title } from "../layout/Title";
+
 
 export function Contact() {
   return (

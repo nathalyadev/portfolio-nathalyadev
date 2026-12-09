@@ -1,5 +1,7 @@
 import Image from "next/image";
+
 import { HiArrowUpRight } from "react-icons/hi2";
+
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 

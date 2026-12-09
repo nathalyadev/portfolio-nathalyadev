@@ -1,7 +1,10 @@
+import Link from "next/link";
+
+import { cn } from "cn";
+
 import { isActivePath } from "@/utils/isActivePath";
 import { navigateInPage } from "@/utils/smoothScroll";
-import { cn } from "cn";
-import Link from "next/link";
+
 import { NAV_ITEMS } from "../header";
 
 function hashFromHref(href: string) {
