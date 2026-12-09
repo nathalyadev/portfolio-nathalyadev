@@ -4,6 +4,7 @@ import { AboutInfo } from "./AboutInfo";
 import Image from "next/image";
 import { SectionLabel } from "../layout/SectionLabel";
 import { Title } from "../layout/Title";
+import { Button } from "@/components/layout/Button";
 
 export function About() {
   return (
@@ -20,6 +21,7 @@ export function About() {
           height={854}
           className="h-full w-full"
           sizes="(max-width: 1024px) 100vw, 33vw"
+          loading="eager"
         />
 
         <div>
@@ -44,6 +46,8 @@ export function About() {
             desempenho, sempre considerando as necessidades do negócio e a
             experiência de quem utiliza o produto.
           </p>
+
+          <Button  variant={"outline"}>Saiba mais sobre mim</Button>
         </div>
 
         <AboutInfo

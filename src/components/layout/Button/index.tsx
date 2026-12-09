@@ -12,7 +12,7 @@ export function Button({
   showArrow = false,
   onClick,
 }: {
-  href: string;
+  href?: string;
   children: React.ReactNode;
   className?: string;
   variant?: ButtonVariant;
@@ -21,7 +21,7 @@ export function Button({
 }) {
   return (
     <Link
-      href={href}
+      href={href ?? ""}
       onClick={onClick}
       className={cn(
         "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors",

@@ -9,6 +9,7 @@
   --light-gray: #EEEEEE;
   --beige: #dcd5cc;
   --petrol-blue: #28545a;
+  --dark-surface: #0b3b45;
   --background: var(--cream);
   --foreground: var(--black);
   --card: var(--cream);
@@ -52,6 +53,7 @@
   --color-light-gray: var(--light-gray);
   --color-beige: var(--beige);
   --color-petrol-blue: var(--petrol-blue);
+  --color-dark-surface: var(--dark-surface);
   --font-manrope: var(--font-manrope);
   --font-dm-serif-display: var(--font-dm-serif-display);
   --font-heading: var(--font-dm-serif-display);
