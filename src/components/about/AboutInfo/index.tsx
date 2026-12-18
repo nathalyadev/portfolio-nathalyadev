@@ -1,3 +1,4 @@
+import type { ComponentPropsWithoutRef } from "react";
 import {
   HiBriefcase,
   HiCodeBracket,
@@ -18,17 +19,21 @@ const ICONS = {
 export function AboutInfo({
   items,
   className,
+  ...rest
 }: {
   items: AboutInfoItem[];
   className?: string;
-}) {
+} & ComponentPropsWithoutRef<"ul">) {
   return (
-    <ul className={cn("flex flex-col gap-5 h-full justify-center", className)}>
+    <ul
+      className={cn("flex flex-col gap-5 h-full justify-center", className)}
+      {...rest}
+    >
       {items.map((item) => {
         const Icon = ICONS[item.id as keyof typeof ICONS] ?? HiSparkles;
 
         return (
-          <li key={item.id} className="flex items-start gap-3">
+          <li key={item.id} data-motion-child className="flex items-start gap-3">
             <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-petrol-blue">
               <Icon className="size-4" aria-hidden />
             </span>

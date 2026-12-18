@@ -22,22 +22,34 @@ export async function ProjectsComponent() {
             "flex w-full flex-wrap items-center justify-between gap-3",
           )}
         >
-          <SectionLabel>Projetos</SectionLabel>
+          <div data-motion="fade-up">
+            <SectionLabel>Projetos</SectionLabel>
+          </div>
 
-          <Button href="/projetos" variant="outline" showArrow>
-            Ver todos os projetos
-          </Button>
+          <div data-motion="fade-up">
+            <Button href="/projetos" variant="outline" showArrow>
+              Ver todos os projetos
+            </Button>
+          </div>
         </div>
 
         <section className="flex gap-12 flex-wrap">
-          <h2
-            id="servicos-heading"
-            className="w-full flex-1 whitespace-nowrap font-dm-serif-display font-medium text-2xl leading-tight text-black sm:text-4xl lg:text-3xl"
+          <div
+            className="w-full flex-1 overflow-hidden"
+            data-motion="text-reveal"
           >
-            Projetos selecionados
-          </h2>
+            <h2
+              id="projetos-heading"
+              className="whitespace-nowrap font-dm-serif-display font-medium text-2xl leading-tight text-black sm:text-4xl lg:text-3xl"
+            >
+              Projetos selecionados
+            </h2>
+          </div>
 
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-2">
+          <div
+            data-motion="stagger"
+            className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-2"
+          >
             {projects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}

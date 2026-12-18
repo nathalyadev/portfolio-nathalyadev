@@ -1,12 +1,16 @@
+import type { ComponentPropsWithoutRef } from "react";
 import { HiChevronDown } from "react-icons/hi2";
 
 import type { FaqItem as FaqItemType } from "@/data/faq";
 
-export function FaqList({ items }: { items: FaqItemType[] }) {
+export function FaqList({
+  items,
+  ...rest
+}: { items: FaqItemType[] } & ComponentPropsWithoutRef<"ul">) {
   return (
-    <ul className="flex w-full flex-col gap-4">
+    <ul className="flex w-full flex-col gap-4" {...rest}>
       {items.map((item, index) => (
-        <li key={item.id}>
+        <li key={item.id} data-motion-child>
           <details
             className="group rounded-xl bg-white"
             open={index === 0 ? true : undefined}

@@ -10,7 +10,11 @@ export function StatItem({
 }) {
   return (
     <div className={cn("text-center border-r border-beige/60", className)}>
-      <p className="font-dm-serif-display font-medium text-2xl text-petrol-blue sm:text-3xl">
+      <p
+        data-motion-counter
+        data-counter-value={stat.value}
+        className="font-dm-serif-display font-medium text-2xl text-petrol-blue sm:text-3xl"
+      >
         {stat.value}
       </p>
       <p className="mt-1 text-sm text-petrol-blue font-normal">{stat.label}</p>

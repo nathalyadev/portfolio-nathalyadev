@@ -24,15 +24,22 @@ export function Contact() {
             "border-b border-beige lg:border-b-0 lg:border-r",
           )}
         >
-          <SectionLabel>Contato</SectionLabel>
+          <div data-motion="fade-up">
+            <SectionLabel>Contato</SectionLabel>
+          </div>
 
-          <Title id="contato-heading">Vamos começar?</Title>
+          <div className="overflow-hidden" data-motion="text-reveal">
+            <Title id="contato-heading">Vamos começar?</Title>
+          </div>
 
-          <p className="mt-5 text-base leading-relaxed text-gray">
+          <p
+            data-motion="fade-up"
+            className="mt-5 text-base leading-relaxed text-gray"
+          >
             Conte-me sobre seu projeto e vamos transformar sua ideia em uma
             experiência digital incrível.
           </p>
-          <div className="mt-8 mb-4">
+          <div data-motion="fade-up" className="mt-8 mb-4">
             <Button
               href="mailto:ns.contato21@gmail.com"
               variant="outline"
@@ -43,14 +50,19 @@ export function Contact() {
           </div>
         </div>
 
-        <NextImage
-          src="/images/contact/contact.webp"
-          alt="Contact"
-          width={880}
-          height={481}
-          className="h-full w-full"
-          sizes="(max-width: 1024px) 100vw, 50vw"
-        />
+        <div
+          data-motion="image-reveal"
+          className="relative overflow-hidden"
+        >
+          <NextImage
+            src="/images/contact/contact.webp"
+            alt="Contact"
+            width={880}
+            height={481}
+            className="h-full w-full"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+          />
+        </div>
       </Container>
     </section>
   );

@@ -13,7 +13,10 @@ export function ProjectCard({
 }) {
   const content = (
     <>
-      <div className="relative aspect-16/11 w-full shrink-0 overflow-hidden rounded-xl bg-secondary">
+      <div
+        data-motion="image-reveal"
+        className="relative aspect-16/11 w-full shrink-0 overflow-hidden rounded-xl bg-secondary"
+      >
         <Image
           src={project.image}
           alt={`Preview do projeto ${project.title}`}
@@ -56,6 +59,7 @@ export function ProjectCard({
     return (
       <Link
         href={project.href}
+        data-motion-child
         className={cardClassName}
         aria-label={`Ver projeto ${project.title}`}
       >
@@ -64,5 +68,9 @@ export function ProjectCard({
     );
   }
 
-  return <article className={cardClassName}>{content}</article>;
+  return (
+    <article data-motion-child className={cardClassName}>
+      {content}
+    </article>
+  );
 }

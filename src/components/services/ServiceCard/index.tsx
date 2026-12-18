@@ -12,10 +12,12 @@ export function ServiceCard({
 }) {
   return (
     <article
+      data-motion-child
       className={cn(
         "group flex h-full flex-col",
         "gap-3 py-6",
         "sm:bg-cream sm:p-6",
+        "transition-transform duration-300 ease-out sm:hover:-translate-y-0.5",
         className,
       )}
     >
