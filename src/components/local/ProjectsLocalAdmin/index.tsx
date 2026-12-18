@@ -19,6 +19,12 @@ import {
   slugifyProjectId,
   type ProjectQuickDraft,
 } from "@/lib/project-from-draft";
+import {
+  deleteLocalProjectAction,
+  loadLocalProjectsCatalog,
+  saveLocalProjectAction,
+} from "@/lib/local-admin/actions";
+import type { LocalCatalogEntry } from "@/lib/local-admin/catalog";
 import { cn } from "@/lib/utils";
 
 const fieldClass =
@@ -70,15 +76,9 @@ const initialForm = (): FormState => ({
   results: "",
 });
 
-type CatalogEntry = {
-  project: Project;
-  inLocalFile: boolean;
-  isSeed: boolean;
-};
-
 export function ProjectsLocalAdmin() {
   const [form, setForm] = useState<FormState>(initialForm);
-  const [catalog, setCatalog] = useState<CatalogEntry[]>([]);
+  const [catalog, setCatalog] = useState<LocalCatalogEntry[]>([]);
   const [editingBase, setEditingBase] = useState<Project | null>(null);
   const [editingPreviousId, setEditingPreviousId] = useState<string | null>(
     null,
@@ -103,10 +103,12 @@ export function ProjectsLocalAdmin() {
   }, [form, editingBase]);
 
   const loadCatalog = useCallback(async () => {
-    const response = await fetch("/api/local/projects/get");
-    if (!response.ok) return;
-    const data = (await response.json()) as { catalog: CatalogEntry[] };
-    setCatalog(data.catalog);
+    try {
+      const entries = await loadLocalProjectsCatalog();
+      setCatalog(entries);
+    } catch {
+      setStatus("Configure LOCAL_ADMIN_SECRET no .env e acesse via http://127.0.0.1:3000");
+    }
   }, []);
 
   useEffect(() => {
@@ -163,40 +165,38 @@ export function ProjectsLocalAdmin() {
     setLoading(true);
     setStatus(null);
 
-    const response = await fetch("/api/local/projects/post", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ...formToDraft(form),
+    try {
+      await saveLocalProjectAction({
+        draft: formToDraft(form),
         base: editingBase ?? undefined,
         previousId: editingPreviousId ?? undefined,
-      }),
-    });
-
-    setLoading(false);
-
-    if (!response.ok) {
-      const error = (await response.json()) as { error?: string };
-      setStatus(error.error ?? "Não foi possível salvar.");
-      return;
+      });
+      setStatus(
+        isEditing
+          ? "Alterações salvas. Confira em /projetos."
+          : "Projeto salvo. Confira em /projetos.",
+      );
+      cancelEdit();
+      await loadCatalog();
+    } catch (error) {
+      setStatus(
+        error instanceof Error ? error.message : "Não foi possível salvar.",
+      );
+    } finally {
+      setLoading(false);
     }
-
-    setStatus(
-      isEditing
-        ? "Alterações salvas. Confira em /projetos."
-        : "Projeto salvo. Confira em /projetos.",
-    );
-    cancelEdit();
-    await loadCatalog();
   }
 
-  async function handleDelete(entry: CatalogEntry) {
+  async function handleDelete(entry: LocalCatalogEntry) {
     if (!entry.inLocalFile) return;
     setLoading(true);
-    await fetch(
-      `/api/local/projects/delete?id=${encodeURIComponent(entry.project.id)}`,
-      { method: "DELETE" },
-    );
+    try {
+      await deleteLocalProjectAction(entry.project.id);
+    } catch {
+      setStatus("Não foi possível remover o projeto local.");
+      setLoading(false);
+      return;
+    }
     setLoading(false);
     if (editingPreviousId === entry.project.id) {
       cancelEdit();
@@ -220,7 +220,7 @@ export function ProjectsLocalAdmin() {
       <header className="flex flex-col gap-4 border-b border-beige pb-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-semibold tracking-[0.14em] text-petrol-blue uppercase">
-            Somente localhost • dev
+            Somente 127.0.0.1 • dev
           </p>
           <h1 className="mt-2 font-dm-serif-display text-3xl text-black sm:text-4xl">
             Cadastro rápido de projetos

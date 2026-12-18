@@ -12,7 +12,10 @@ import { isProject, parseDraft, revalidateProjectViews } from "../shared";
 export async function POST(request: NextRequest) {
   const access = assertLocalDevApiAccess(request);
   if (!access.ok) {
-    return new NextResponse(null, { status: access.status });
+    return NextResponse.json(
+      { error: access.message },
+      { status: access.status },
+    );
   }
 
   let body: unknown;
